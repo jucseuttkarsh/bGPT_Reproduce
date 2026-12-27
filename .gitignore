@@ -1,0 +1,56 @@
+# Python caches and environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+.conda/
+
+# Datasets and binary traces
+cpu_states/
+data/
+datasets/
+*.bin
+*.tar
+*.tar.gz
+*.zip
+
+# Model checkpoints and weights
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+weights/
+checkpoints/
+
+# Experiment logs and outputs (keep empty outputs/ folder via .gitkeep)
+outputs/*
+!outputs/.gitkeep
+wandb/
+logs*.txt
+*.log
+*.csv
+*.jsonl
+
+# Local configuration overrides (commit only *.example.json)
+configs/cpu_evaluation.json
+
+# Secrets and credentials
+.env
+.env.*
+*.key
+*.pem
+*secret*
+*token*
+
+# IDE / OS metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

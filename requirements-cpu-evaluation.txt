@@ -1,0 +1,30 @@
+# Runtime dependencies for evaluate_cpu_states_bgpt.py (CPU States evaluation).
+#
+# Source of truth:
+#   - Upstream requirements.txt (pinned versions used by the original authors)
+#   - Upstream README.md (Python 3.7.9 + PyTorch 1.13.1+cu116)
+#
+# NOTE:
+#   - Do NOT assume these exact legacy pins install cleanly on modern Python
+#     (e.g., Kaggle/Colab Python 3.10-3.12). See CPU_EVALUATION.md for notes.
+#   - `samplings` is NOT used by greedy decoding directly, but upstream `utils.py`
+#     imports `from samplings import top_p_sampling, top_k_sampling, temperature_sampling`
+#     at module import time (there is no local `samplings.py` in the repository).
+#   - Install PyTorch separately for your CUDA/CPU platform (see upstream README.md).
+
+# Required by evaluate_cpu_states_bgpt.py + upstream utils.py:
+# torch==1.13.1+cu116    # Install via PyTorch wheel index matching your CUDA/CPU setup
+transformers==4.18.0
+samplings==0.1.7
+tqdm==4.66.1
+
+# Transitive / commonly needed alongside transformers==4.18.0 (upstream pins):
+numpy==1.21.6
+huggingface-hub==0.16.4
+tokenizers==0.12.1
+PyYAML==6.0.1
+regex==2023.8.8
+requests==2.31.0
+filelock==3.12.2
+packaging==23.1
+typing-extensions==4.7.1
